@@ -99,3 +99,101 @@ Both models were evaluated using accuracy, precision, recall and F1-score.
 | Spam Recall | 75.57% | 90.08% |
 | Spam F1-score | 86.09% | 92.91% |
 
+### Confusion Matrix Results
+
+**Multinomial Naive Bayes**
+
+| | Predicted Ham | Predicted Spam |
+|---|---:|---:|
+| Actual Ham | 903 | 0 |
+| Actual Spam | 32 | 99 |
+
+**Linear SVM**
+
+| | Predicted Ham | Predicted Spam |
+|---|---:|---:|
+| Actual Ham | 898 | 5 |
+| Actual Spam | 13 | 118 |
+
+## Final Model Selection
+
+**Linear SVM was selected as the final model.**
+
+Reasons:
+- Achieved 98.26% test accuracy.
+- Achieved 90.08% spam recall.
+- Achieved a 92.91% spam F1-score.
+- Identified 118 out of 131 actual spam messages in the test dataset.
+
+Linear SVM provided a better balance between detecting spam messages and avoiding incorrect spam classifications.
+
+## Manual Testing
+
+The selected model was also tested using manually entered messages.
+
+Examples:
+- Free iPhone prize message → Spam
+- Lunch meeting message → Ham
+- Cash reward message → Spam
+- Project report message → Ham
+- Mobile recharge discount message → Ham
+
+These examples demonstrate the model's ability to classify new messages, although some spam-like promotional messages may still be missed.
+
+## Project Structure
+
+Spam-Email-Detection/
+│
+├── Spam_Email_Detection.ipynb
+├── README.md
+└── requirements.txt
+
+## Installation and Usage
+
+Clone the repository:
+
+
+git clone https://github.com/Harithvn/spam-email-detection.git
+
+Install the required libraries:
+
+pip install -r requirements.txt
+
+
+Open the notebook using Google Colab or Jupyter Notebook and execute the cells sequentially.
+
+The notebook downloads the dataset from the UCI repository.
+
+## Requirements
+
+The project uses Python and the following libraries:
+
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- nltk
+- scikit-learn
+
+## Limitations
+
+- The dataset contains SMS messages rather than actual emails.
+- Some promotional or spam-like messages may be classified as legitimate.
+- The model's performance on real-world messages may differ from the test-set results.
+- This project is an educational machine learning implementation and is not a production-ready spam filtering system.
+
+## Conclusion
+
+This project demonstrates how Natural Language Processing and machine learning can be combined to build an SMS spam classification system.
+
+After comparing Multinomial Naive Bayes and Linear SVM, Linear SVM achieved the best overall performance, with 98.26% accuracy and a 92.91% spam F1-score on the test dataset.
+
+The project provided practical experience in text preprocessing, TF-IDF feature extraction, machine learning model training, evaluation and classification.
+
+---
+
+**Developed by:** Harith V N
+
+**Project:** Week 2 – Spam Email Detection
+
+**Training Program:** Pynexia Tech – Machine Learning
